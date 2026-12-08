@@ -7,7 +7,8 @@
   "websiteUrl": "https://apify.com/zxzinn/stock-intelligence-dossier-mcp",
   "repository": {
     "url": "https://github.com/zxzinn/financial-intelligence-mcp",
-    "source": "github"
+    "source": "github",
+    "id": "1488720480"
   },
   "icons": [
     {
