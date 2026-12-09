@@ -1,0 +1,848 @@
+{
+  "identifier": "zxzinn-financial-intelligence-mcp",
+  "name": "Financial Intelligence & Alt-Data MCP",
+  "version": "0.4.0",
+  "category": "stocks-finance",
+  "description": "Remote Streamable HTTP MCP server with 24 pre-scraped tools covering S&P 500 SEC XBRL, Form 4 10b5-1 insider trades, ATS hiring velocity, USASpending/FDA catalysts, YC startups, 13F superinvestors, US Macro/FRED, Shopify tech stacks, App Store reviews, remote jobs, Substack/podcasts, KYB/OFAC sanctions & Crypto/DeFi yields.",
+  "author": "zxzinn",
+  "authorUrl": "https://github.com/zxzinn",
+  "homepage": "https://apify.com/zxzinn/stock-intelligence-dossier-mcp",
+  "icon": "https://raw.githubusercontent.com/zxzinn/financial-intelligence-mcp/main/assets/icon.png",
+  "cloudEndpoint": "https://zxzinn--stock-intelligence-dossier-mcp.apify.actor/mcp",
+  "tags": [
+    "finance",
+    "stocks",
+    "sec-edgar",
+    "alt-data",
+    "yc-startups",
+    "shopify",
+    "kyb",
+    "crypto",
+    "apify",
+    "mcp"
+  ],
+  "prompts": [],
+  "resources": [],
+  "tools": [
+    {
+      "name": "get_stock_dossier",
+      "description": "Get a unified 5-pillar equity intelligence dossier from pre-scraped cache.",
+      "inputSchema": {
+        "properties": {
+          "ticker": {
+            "title": "Ticker",
+            "type": "string"
+          },
+          "mode": {
+            "default": "compact",
+            "title": "Mode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticker"
+        ],
+        "title": "get_stock_dossierArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_sec_fundamentals",
+      "description": "Get normalized XBRL fundamentals (annual & single-quarter GAAP metrics) and latest filings.",
+      "inputSchema": {
+        "properties": {
+          "ticker": {
+            "title": "Ticker",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticker"
+        ],
+        "title": "get_sec_fundamentalsArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_insider_trades_10b5_1",
+      "description": "Get Form 4 insider transactions including exact aff10b5One planned-sale flag.",
+      "inputSchema": {
+        "properties": {
+          "ticker": {
+            "title": "Ticker",
+            "type": "string"
+          },
+          "exclude_10b5_1": {
+            "default": false,
+            "title": "Exclude 10B5 1",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ticker"
+        ],
+        "title": "get_insider_trades_10b5_1Arguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_ir_updates",
+      "description": "Get official Investor Relations releases, transcripts, or SEC 8-K Item 2.02 fallback.",
+      "inputSchema": {
+        "properties": {
+          "ticker": {
+            "title": "Ticker",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticker"
+        ],
+        "title": "get_ir_updatesArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_ats_hiring_velocity",
+      "description": "Get active ATS hiring counts, department mix, and incremental new/removed diffs.",
+      "inputSchema": {
+        "properties": {
+          "company": {
+            "title": "Company",
+            "type": "string"
+          },
+          "since": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Since"
+          }
+        },
+        "required": [
+          "company"
+        ],
+        "title": "get_ats_hiring_velocityArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_gov_fda_catalysts",
+      "description": "Get USASpending prime contracts (with entity crosswalk), ClinicalTrials v2, openFDA & prediction proxies.",
+      "inputSchema": {
+        "properties": {
+          "ticker": {
+            "title": "Ticker",
+            "type": "string"
+          },
+          "verified_only": {
+            "default": true,
+            "title": "Verified Only",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ticker"
+        ],
+        "title": "get_gov_fda_catalystsArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_sec_form_d_fundraising",
+      "description": "Get recent SEC Form D private startup fundraising offerings and capital sold.",
+      "inputSchema": {
+        "properties": {
+          "industry": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Industry"
+          },
+          "min_sold": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Min Sold"
+          },
+          "limit": {
+            "default": 25,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "get_sec_form_d_fundraisingArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "search_yc_startups",
+      "description": "Search Y Combinator's 6,400+ company registry filtered by batch, hiring status, or topic.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Query"
+          },
+          "batch": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Batch"
+          },
+          "hiring_only": {
+            "default": false,
+            "title": "Hiring Only",
+            "type": "boolean"
+          },
+          "limit": {
+            "default": 25,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "search_yc_startupsArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_ai_rd_momentum",
+      "description": "Get HuggingFace model downloads, GitHub AI repo activity, ArXiv cs.AI, and HackerNews signals.",
+      "inputSchema": {
+        "properties": {
+          "org": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Org"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Source"
+          }
+        },
+        "title": "get_ai_rd_momentumArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_institutional_13f_holdings",
+      "description": "Get top quarterly SEC Form 13F holdings across major institutional hedge funds & superinvestors.",
+      "inputSchema": {
+        "properties": {
+          "manager": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Manager"
+          },
+          "issuer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Issuer"
+          },
+          "limit": {
+            "default": 30,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "get_institutional_13f_holdingsArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_activist_13d_filings",
+      "description": "Get recent SEC Schedule 13D activist investor stake filings.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Query"
+          },
+          "limit": {
+            "default": 25,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "get_activist_13d_filingsArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_us_macro_treasury_rates",
+      "description": "Get daily US Treasury Fiscal Data (Debt-to-Penny, TGA cash flows) and FRED yields/macro series.",
+      "inputSchema": {
+        "properties": {},
+        "title": "get_us_macro_treasury_ratesArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_institutional_13f_changes",
+      "description": "Get quarter-over-quarter SEC 13F position changes (new/increased/decreased/exited) across superinvestors.",
+      "inputSchema": {
+        "properties": {
+          "manager": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Manager"
+          },
+          "issuer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Issuer"
+          },
+          "change_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Change Type"
+          },
+          "limit": {
+            "default": 30,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "get_institutional_13f_changesArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "search_shopify_tech_leads",
+      "description": "Search pre-indexed websites & Shopify stores filtered by detected SaaS/tech stack or DNS email provider.",
+      "inputSchema": {
+        "properties": {
+          "shopify_only": {
+            "default": false,
+            "title": "Shopify Only",
+            "type": "boolean"
+          },
+          "technology": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Technology"
+          },
+          "email_provider": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Email Provider"
+          },
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Query"
+          },
+          "limit": {
+            "default": 30,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "search_shopify_tech_leadsArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "inspect_website_tech_stack",
+      "description": "Inspect up to 25 websites using zero-browser HTTP fingerprinting, DNS-over-HTTPS, RDAP & Shopify catalog.",
+      "inputSchema": {
+        "properties": {
+          "domains": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Domains",
+            "type": "array"
+          },
+          "include_shopify_products": {
+            "default": true,
+            "title": "Include Shopify Products",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "domains"
+        ],
+        "title": "inspect_website_tech_stackArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_shopify_store_products",
+      "description": "Get normalized Shopify store products (prices, variants, availability) with live catalog fallback.",
+      "inputSchema": {
+        "properties": {
+          "domain": {
+            "title": "Domain",
+            "type": "string"
+          },
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Query"
+          },
+          "available_only": {
+            "default": false,
+            "title": "Available Only",
+            "type": "boolean"
+          },
+          "limit": {
+            "default": 30,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "domain"
+        ],
+        "title": "get_shopify_store_productsArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "search_mobile_apps",
+      "description": "Search cached & live Apple App Store and Google Play apps, charts, ratings & developer contacts.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Query"
+          },
+          "store": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Store"
+          },
+          "country": {
+            "default": "us",
+            "title": "Country",
+            "type": "string"
+          },
+          "limit": {
+            "default": 25,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "search_mobile_appsArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_app_store_reviews",
+      "description": "Get Apple App Store customer reviews (filterable by max rating) with live RSS fallback.",
+      "inputSchema": {
+        "properties": {
+          "app_id": {
+            "title": "App Id",
+            "type": "string"
+          },
+          "country": {
+            "default": "us",
+            "title": "Country",
+            "type": "string"
+          },
+          "rating_max": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Rating Max"
+          },
+          "limit": {
+            "default": 30,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "app_id"
+        ],
+        "title": "get_app_store_reviewsArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "search_remote_jobs",
+      "description": "Search deduplicated remote jobs across 6 public boards plus S&P 500 & Unicorn ATS feeds.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Query"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Source"
+          },
+          "min_salary": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Min Salary"
+          },
+          "include_ats": {
+            "default": true,
+            "title": "Include Ats",
+            "type": "boolean"
+          },
+          "limit": {
+            "default": 30,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "search_remote_jobsArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "search_substack_creators",
+      "description": "Search Substack top leaderboard newsletters & author profiles by category or topic.",
+      "inputSchema": {
+        "properties": {
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Category"
+          },
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Query"
+          },
+          "limit": {
+            "default": 30,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "search_substack_creatorsArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "search_podcasts_directory",
+      "description": "Search Apple Podcasts top charts & directory with RSS creator contact email filter.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Query"
+          },
+          "has_email": {
+            "default": false,
+            "title": "Has Email",
+            "type": "boolean"
+          },
+          "limit": {
+            "default": 30,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "search_podcasts_directoryArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "screen_entity_kyb_sanctions",
+      "description": "Screen a company across UK Companies House, GLEIF LEI, OFAC SDN sanctions, SEC & Form D registries.",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "title": "Query",
+            "type": "string"
+          },
+          "include_uk": {
+            "default": true,
+            "title": "Include Uk",
+            "type": "boolean"
+          },
+          "include_lei": {
+            "default": true,
+            "title": "Include Lei",
+            "type": "boolean"
+          },
+          "include_sanctions": {
+            "default": true,
+            "title": "Include Sanctions",
+            "type": "boolean"
+          },
+          "limit": {
+            "default": 25,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "screen_entity_kyb_sanctionsArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_crypto_funding_arbitrage",
+      "description": "Get cross-exchange crypto perpetual funding rate arbitrage spreads (Binance, Hyperliquid, OKX, Deribit).",
+      "inputSchema": {
+        "properties": {
+          "base_asset": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Base Asset"
+          },
+          "min_spread_8h_pct": {
+            "default": 0.0,
+            "title": "Min Spread 8H Pct",
+            "type": "number"
+          },
+          "limit": {
+            "default": 30,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "get_crypto_funding_arbitrageArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "search_defi_yields",
+      "description": "Search pre-indexed DeFiLlama liquidity yield pools filtered by chain, protocol, TVL & stablecoin status.",
+      "inputSchema": {
+        "properties": {
+          "chain": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Chain"
+          },
+          "project": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Project"
+          },
+          "min_tvl_usd": {
+            "default": 1000000.0,
+            "title": "Min Tvl Usd",
+            "type": "number"
+          },
+          "stablecoin_only": {
+            "default": false,
+            "title": "Stablecoin Only",
+            "type": "boolean"
+          },
+          "limit": {
+            "default": 30,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "search_defi_yieldsArguments",
+        "type": "object"
+      }
+    }
+  ]
+}
