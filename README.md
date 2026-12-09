@@ -7,6 +7,7 @@
   <p>
     <a href="https://apify.com/zxzinn/stock-intelligence-dossier-mcp"><img src="https://img.shields.io/badge/Apify%20Store-Standby%20MCP-00AAFF?logo=apify" alt="Apify Store" /></a>
     <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=financial-intelligence-mcp"><img src="https://img.shields.io/badge/MCP%20Registry-io.github.zxzinn-111827" alt="Official MCP Registry" /></a>
+    <a href="https://glama.ai/mcp/servers/zxzinn/financial-intelligence-mcp"><img src="https://glama.ai/mcp/servers/zxzinn/financial-intelligence-mcp/badges/score.svg" alt="Glama MCP Server" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="MIT License" /></a>
   </p>
 </div>
@@ -226,6 +227,14 @@ Need bulk dataset exports for ETL, n8n, or scheduled pipelines? Dedicated single
 | **App Store & Google Play API** | Charts, Rank Diffs, Star-Filtered Reviews & Dev Emails | [`zxzinn/app-store-google-play-reviews-api`](https://apify.com/zxzinn/app-store-google-play-reviews-api) |
 | **Remote Jobs Aggregator API** | 6 Public Remote Job Boards + ATS Remote Feed | [`zxzinn/remote-jobs-aggregator-api`](https://apify.com/zxzinn/remote-jobs-aggregator-api) |
 | **Substack & Podcasts Intel API** | Substack Leaderboards/Posts + Apple Podcasts RSS Emails | [`zxzinn/substack-podcasts-creator-intel-api`](https://apify.com/zxzinn/substack-podcasts-creator-intel-api) |
+
+---
+
+## Glama MCP Directory
+
+[![Financial Intelligence MCP server](https://glama.ai/mcp/servers/zxzinn/financial-intelligence-mcp/badges/score.svg)](https://glama.ai/mcp/servers/zxzinn/financial-intelligence-mcp)
+
+Browse server metadata, inspect tool schemas, and review client compatibility on [Glama MCP Server Listing](https://glama.ai/mcp/servers/zxzinn/financial-intelligence-mcp) and the [Glama Hosted Connector (`io.github.zxzinn/financial-intelligence-mcp`)](https://glama.ai/mcp/connectors/io.github.zxzinn/financial-intelligence-mcp).
 
 ---
 
